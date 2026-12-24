@@ -6,6 +6,8 @@ You can write in English or Chinese, in issues and pull requests alike. 用中�
 
 The town has houses, a teahouse, bridges, a pagoda, and a well. It would like a tea pavilion from Fujian, a watchtower from Kaiping, a covered bridge from Dong country, or whatever stands at the end of your street. A building is one file.
 
+No building in mind? [These are wanted](https://github.com/billpwchan/lantern-river/issues?q=is%3Aissue+is%3Aopen+label%3Abuilding).
+
 ### 1. Copy the well
 
 ```sh
