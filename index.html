@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>灯河 · Lantern River</title>
+<meta name="description" content="河上的灯都灭了，点亮一家，就有一家人回来。A dark river town. Light a house, and its family comes home.">
+<link rel="icon" type="image/svg+xml" href="./favicon.svg">
+<link rel="canonical" href="https://denghe.billpwchan.art/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="灯河 · Lantern River">
+<meta property="og:title" content="灯河 · Lantern River">
+<meta property="og:description" content="河上的灯都灭了，点亮一家，就有一家人回来。A dark river town. Light a house, and its family comes home.">
+<meta property="og:url" content="https://denghe.billpwchan.art/">
+<meta property="og:image" content="https://denghe.billpwchan.art/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#151b27">
+<style>
+  html, body { margin: 0; height: 100%; background: #151b27; overflow: hidden; }
+  canvas#c { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; touch-action: none; outline: none; }
+  /* the ground under the name while the town is made: the river at dusk, before the lamps */
+  #lr-load { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 30; touch-action: none; cursor: none; background: radial-gradient(70% 60% at 62% 38%, #3a3a44 0%, #1f2532 46%, #121722 100%); transition: opacity 1.8s cubic-bezier(.4, 0, .2, 1); }
+  #lr-load.done { opacity: 0; pointer-events: none; }
+  /* the name, placed where the title keeps it, so the paper lifts round it rather than swapping it */
+  .no-title #lr-title { display: none; }
+  #lr-title { position: fixed; inset: 0; z-index: 31; pointer-events: none; color: #f3e8d2; }
+  .lr-wm { position: absolute; left: max(7vw, 28px); top: 50%; height: min(58vh, 560px); aspect-ratio: 693 / 1400; transform: translateY(-54%); }
+  .lr-wm-ink { position: absolute; inset: 0; background: currentColor; -webkit-mask: url(./assets/brand/wordmark.png) center / contain no-repeat; mask: url(./assets/brand/wordmark.png) center / contain no-repeat; overflow: hidden; }
+  /* while loading, the name is lit from the top down, as far as the town has come (--lit) */
+  @property --lit { syntax: '<percentage>'; inherits: true; initial-value: 0%; }
+  #lr-title { --lit: 3%; transition: --lit .9s linear; }
+  .lr-wm-ink { background: linear-gradient(180deg, currentColor calc(var(--lit) - 9%), #ffc983 var(--lit), rgba(243, 232, 210, .2) calc(var(--lit) + 5%)); }
+  .lr-wm-seal { position: absolute; width: 23%; aspect-ratio: 1; right: -30%; bottom: 3%; background: url(./assets/brand/seal.png) center / contain no-repeat; }
+  @media (max-aspect-ratio: 4/5) { .lr-wm { left: 50%; top: 8vh; height: min(36vh, 300px); transform: translateX(-62%); } }
+  @media (max-height: 480px) and (orientation: landscape) { .lr-wm { height: 70vh; left: 6vw; } }
+</style>
+<script>
+  // language before first paint, so the name and the line never flash in the wrong script. Chinese, until the player
+  // chooses otherwise (the EN button at the title and in the game)
+  (function () {
+    // (settings kept under the project's first name move to its own, once)
+    ['lang', 'sound', 'built', 'hand', 'keys', 'town'].forEach(function (k) {
+      var was = localStorage.getItem('zs.' + k), key = 'denghe.' + (k === 'town' ? 'name' : k);
+      if (was !== null && localStorage.getItem(key) === null) localStorage.setItem(key, was);
+    });
+    // (a link can open the town in one of its languages: ?lang=en. The choice is kept, the address is tidied)
+    var ask = /[?&]lang=(zh|en)\b/.exec(location.search);
+    if (ask) { localStorage.setItem('denghe.lang', ask[1]); history.replaceState(null, '', (location.pathname + location.search.replace(/([?&])lang=(zh|en)&?/, '$1').replace(/[?&]$/, '')) + location.hash); }
+    var l = localStorage.getItem('denghe.lang') || 'zh';
+    document.documentElement.lang = l === 'zh' ? 'zh-Hans' : 'en';
+    if (/[?&](title=0|apart)/.test(location.search)) return document.documentElement.classList.add('no-title');
+    // the title's pictures, asked for before anything else
+    ['seal.png', 'open-' + (innerWidth < innerHeight ? 'tall' : 'wide') + '-dark.webp'].forEach(function (f) {
+      var a = document.createElement('link'); a.rel = 'preload'; a.as = 'image'; a.href = './assets/brand/' + f; document.head.append(a);
+    });
+  })();
+</script>
+</head>
+<body>
+<canvas id="c" tabindex="0" aria-label="灯河 · Lantern River"></canvas>
+<canvas id="lr-load" aria-hidden="true"></canvas>
+<div id="lr-title"><div class="lr-wm" role="img" aria-label="灯河"><div class="lr-wm-ink"></div><div class="lr-wm-seal"></div></div></div>
+<script src="./opening.js"></script>
+<script>
+  // the ground lifts once every program and buffer the town can need is made (so nothing stalls the first time it is
+  // used) and the restored view has drawn a few frames
+  window.__riverLoad = function (k) { var t = document.getElementById('lr-title'); if (t) t.style.setProperty('--lit', (3 + k * 107).toFixed(1) + '%'); };
+  __riverLoad(0.08);
+  (function wait() {
+    var z = window.__river;
+    if (z) {
+      __riverLoad(0.22);
+      window.__riverReady = z.pipe.prewarm(z).catch(function (e) { console.error(e); });
+      window.__riverReady.then(function () {
+        var n = 0;
+        var f = function () {
+          if (++n < 6) return requestAnimationFrame(f);
+          var l = document.getElementById('lr-load');
+          l.classList.add('done');
+          dispatchEvent(new Event('river:ready'));
+          setTimeout(function () { l.remove(); }, 1900);
+        };
+        f();
+      });
+      return;
+    }
+    setTimeout(wait, 80);
+  })();
+</script>
+<script type="module">
+  window.__riverOpen ? window.__riverOpen.then(() => import('/src/main.js')) : import('/src/main.js');
+</script>
+</body>
+</html>

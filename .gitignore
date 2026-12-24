@@ -1,0 +1,23 @@
+# npm ci, npm run build
+node_modules/
+dist/
+
+# pictures taken by the tools
+shots/
+
+# takes of the festival tracks: the chosen ones are in public/assets/audio
+tools/music/takes/
+tools/music/**/*.wav
+
+# what the programs here leave behind
+.cache/
+
+# how this machine shares its graphics card (test/gpu.sh)
+test/gpu.local
+
+__pycache__/
+.DS_Store
+
+# where the site is released to (deploy/deploy.sh)
+deploy/local.conf
+deploy/local/

@@ -1,0 +1,24 @@
+name: Something broke · 出问题了
+description: The game stalls, looks wrong or does the wrong thing. English or Chinese.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened · 发生了什么
+      description: What you did, what you expected, what you got. A screenshot or a short recording helps most.
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Device and browser · 设备和浏览器
+      placeholder: Pixel 9, Chrome 142 / MacBook Air M2, Safari 26
+    validations:
+      required: true
+  - type: textarea
+    id: console
+    attributes:
+      label: Console · 控制台
+      description: Anything red in the browser's console, if you can get at it.
+      render: text

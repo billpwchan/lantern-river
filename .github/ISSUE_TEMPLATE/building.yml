@@ -1,0 +1,28 @@
+name: A building from where I live · 我家乡的一座房子
+description: Suggest a building for the town, whether or not you will make it yourself. English or Chinese.
+labels: [building]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: What is it called, and where does it stand · 它叫什么，在哪里
+    validations:
+      required: true
+  - type: textarea
+    id: about
+    attributes:
+      label: What do people do there · 人们在那里做什么
+      description: One or two sentences are enough.
+    validations:
+      required: true
+  - type: textarea
+    id: looks
+    attributes:
+      label: What does it look like · 它长什么样
+      description: Photographs you took, a sketch, sizes if you know them.
+  - type: checkboxes
+    id: mine
+    attributes:
+      label: Who makes it · 谁来做
+      options:
+        - label: I would like to try it myself · 我想自己试试

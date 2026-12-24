@@ -1,0 +1,2 @@
+// where the next lamps are on screen, as a player would see them: ready, unlit, in view
+window.__next = () => { __river.flame.claim(5, 5); const f = __river.flame, c = __river.camera, o = []; for (const S of f.sites.values()) if (S.ready && !S.lit) for (const n of S.nodes) { if (!n.on || n.sx < 12 || n.sx > innerWidth - 12 || n.sy < 90 || n.sy > innerHeight * 0.86) continue; o.push([Math.round(n.sx), Math.round(n.sy), S.rec?.id]); } return o.sort((a, b) => a[0] - b[0]); };
