@@ -37,7 +37,7 @@
   @media (max-height: 480px) and (orientation: landscape) { .lr-wm { height: 70vh; left: 6vw; } }
 </style>
 <script>
-  // language before first paint, so the name and the line never flash in the wrong script. Chinese, until the player
+  // language before first paint, so the name and the line never flash in the wrong script. The browser's own language, until the player
   // chooses otherwise (the EN button at the title and in the game)
   (function () {
     // (settings kept under the project's first name move to its own, once)
@@ -48,7 +48,8 @@
     // (a link can open the town in one of its languages: ?lang=en. The choice is kept, the address is tidied)
     var ask = /[?&]lang=(zh|en)\b/.exec(location.search);
     if (ask) { localStorage.setItem('denghe.lang', ask[1]); history.replaceState(null, '', (location.pathname + location.search.replace(/([?&])lang=(zh|en)&?/, '$1').replace(/[?&]$/, '')) + location.hash); }
-    var l = localStorage.getItem('denghe.lang') || 'zh';
+    // (until somebody chooses, the browser's language does: a link passed on opens in the reader's own)
+    var l = localStorage.getItem('denghe.lang') || (/^zh/i.test(navigator.language) ? 'zh' : 'en');
     document.documentElement.lang = l === 'zh' ? 'zh-Hans' : 'en';
     if (/[?&](title=0|apart)/.test(location.search)) return document.documentElement.classList.add('no-title');
     // the title's pictures, asked for before anything else

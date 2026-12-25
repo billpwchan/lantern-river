@@ -41,7 +41,7 @@ function cssColor(v, exp) {
 export function createHud(o) {
   const { env, audio, camera, rig } = o;
   let game = null, play = null;
-  let lang = localStorage.getItem('denghe.lang') || 'zh';
+  let lang = document.documentElement.lang === 'en' ? 'en' : 'zh'; // settled in index.html
   const S = () => STR[lang];
   // (a gift of several pieces comes as a list of names)
   const zhen = (x) => { const v = x ? (lang === 'zh' ? x.zh : x.en) ?? x.zh ?? '' : ''; return Array.isArray(v) ? v.join(lang === 'zh' ? '、' : ', ') : v; };
