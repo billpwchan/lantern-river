@@ -13,4 +13,5 @@ button.on{opacity:.86;pointer-events:auto}
 a{position:fixed;left:50%;top:max(23vh,calc(env(safe-area-inset-top) + 150px));transform:translateX(-50%);height:44px;padding:0 26px;border:1px solid #f4ead666;border-radius:22px;background:#0a1020a6;color:#f4ead6;font:500 16px/42px "Songti SC","Noto Serif SC",serif;letter-spacing:.16em;text-decoration:none;opacity:0;pointer-events:none;transition:opacity 1.2s}a.on{opacity:1;pointer-events:auto}
 .wide::before{content:"";position:fixed;inset:-60px;background:#0a1020 url(dark.jpg) center 42%/cover;filter:blur(38px) brightness(.55)}.wide canvas{box-shadow:0 0 90px 20px #050912}
 </style></head><body><canvas id="c"></canvas><p class="say" id="say"></p><a id="in" href="../?ref=deng">进镇</a><button id="again">吹灭重来</button>
+<script>const from=new URLSearchParams(location.search).get('ref');if(from)document.getElementById('in').href='../?ref='+encodeURIComponent(from)</script>
 <script src="town.js"></script><script src="game.js"></script></body></html>

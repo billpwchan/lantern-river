@@ -33,7 +33,7 @@ your.host {
 			resp_headers delete
 		}
 	}
-	@notpage not path / /index.html
+	@notpage not path / /index.html /deng/
 	log_skip @notpage
 	header {
 		X-Content-Type-Options nosniff
