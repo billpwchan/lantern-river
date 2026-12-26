@@ -78,7 +78,7 @@ function draw(t) {
   gl.uniform4fv(uBoat, B); gl.uniform4f(uView, ...V); gl.uniform1f(uT, (t - t0) / 1000); gl.uniform3f(uHand, hand[0], hand[1], hand[2]); gl.uniform1f(uAsp, W / H); gl.drawArrays(gl.TRIANGLES, 0, 3);
 }
 addEventListener('resize', fit); fit();
-const pic = (src) => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; });
+const pic = (src) => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = window.PIC?.[src] || src; });
 Promise.all(['dark.jpg', 'lit.jpg', 'water.png'].map(pic)).then(([a, b, m]) => { [[0, a], [1, b], [3, m]].forEach(([i, p]) => { gl.activeTexture(gl.TEXTURE0 + i); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, p); }); requestAnimationFrame(draw); setTimeout(() => tell('天黑了', '沿着屋檐，划过去'), 500); });
 window.__dh = { on, want, light, LAMPS };
 })();
