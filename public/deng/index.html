@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><title>天黑了，把这条河点亮 · 灯河</title>
+<meta name="description" content="沿着屋檐一划，灯笼一盏一盏着起来。十几秒，点亮一座水镇。">
+<link rel="icon" href="../favicon.svg"><link rel="canonical" href="https://denghe.billpwchan.art/deng/">
+<meta property="og:type" content="website"><meta property="og:title" content="天黑了，把这条河点亮"><meta property="og:description" content="沿着屋檐一划，灯笼一盏一盏着起来。十几秒，点亮一座水镇。"><meta property="og:url" content="https://denghe.billpwchan.art/deng/"><meta property="og:image" content="https://denghe.billpwchan.art/deng/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<style>
+*{margin:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{height:100%;background:#070b14;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+.say{position:fixed;left:0;right:0;top:max(11vh,calc(env(safe-area-inset-top) + 56px));text-align:center;color:#f4ead6;font:500 25px/1.6 "Songti SC","Noto Serif SC","Source Han Serif SC",serif;letter-spacing:.14em;text-shadow:0 1px 18px #000a;opacity:0;transition:opacity 1.4s;pointer-events:none}
+.say.on{opacity:1}.say small{display:block;font-size:14px;letter-spacing:.12em;opacity:.72;margin-top:4px}
+button{position:fixed;right:calc(var(--ox,0px) + max(14px,env(safe-area-inset-right)));bottom:max(18px,calc(env(safe-area-inset-bottom) + 12px));height:44px;padding:0 12px;border:0;background:none;color:#f4ead6;font:500 15px/44px "Songti SC","Noto Serif SC",serif;letter-spacing:.12em;text-shadow:0 1px 10px #000c;opacity:0;pointer-events:none;transition:opacity 1s}
+button.on{opacity:.86;pointer-events:auto}
+a{position:fixed;left:50%;top:max(23vh,calc(env(safe-area-inset-top) + 150px));transform:translateX(-50%);height:44px;padding:0 26px;border:1px solid #f4ead666;border-radius:22px;background:#0a1020a6;color:#f4ead6;font:500 16px/42px "Songti SC","Noto Serif SC",serif;letter-spacing:.16em;text-decoration:none;opacity:0;pointer-events:none;transition:opacity 1.2s}a.on{opacity:1;pointer-events:auto}
+.wide::before{content:"";position:fixed;inset:-60px;background:#0a1020 url(dark.jpg) center 42%/cover;filter:blur(38px) brightness(.55)}.wide canvas{box-shadow:0 0 90px 20px #050912}
+</style></head><body><canvas id="c"></canvas><p class="say" id="say"></p><a id="in" href="../?ref=deng">进镇</a><button id="again">吹灭重来</button>
+<script src="town.js"></script><script src="game.js"></script></body></html>
